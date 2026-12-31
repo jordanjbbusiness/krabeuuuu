@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Krabeuuuu</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#7fe3de">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png">
+<script>
+const JEU="https://claude.ai/artifact/LTWr67YNcYJWUZDMCMnRLc";
+const back=performance.getEntriesByType("navigation")[0]?.type=="back_forward";
+if(new URLSearchParams(location.search).has("go")){if(!back)location.href=JEU}
+else history.replaceState(null,"","?go=1"); /* un simple raccourci retient ainsi l'adresse qui ouvre le jeu */
+</script>
+<style>
+body{margin:0;min-height:100vh;background:#7fe3de;color:#06323b;font:600 18px/1.45 system-ui,sans-serif;display:grid;place-items:center;text-align:center}
+main{max-width:420px;padding:24px;display:grid;gap:16px;justify-items:center}
+img{width:200px;border-radius:44px}h1{margin:0;font-size:34px}p{margin:0}
+a,button{font:800 19px system-ui,sans-serif;border:0;border-radius:18px;padding:16px 26px;width:100%;box-sizing:border-box;text-decoration:none;cursor:pointer}
+a{background:#d93a2b;color:#fff}button{background:#fff;color:#06323b}
+</style></head><body><main><img src="icone-512.png" alt="Krabeuuuu, un crabe avec une casquette de capitaine"><h1>Krabeuuuu</h1>
+<button id="i" hidden>Installer l'icône</button><p id="t">Pour avoir mon icône : touche les trois points de Chrome, puis « Ajouter à l'écran d'accueil ».</p>
+<a id="j">Ouvrir le jeu</a></main>
+<script>
+j.href=JEU;let ev;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;i.hidden=false});
+i.onclick=async()=>{if(!ev)return;await ev.prompt();ev=null;i.hidden=true};
+addEventListener("appinstalled",()=>{i.hidden=true;t.textContent="C'est installé. Je t'attends sur ton écran d'accueil !"});
+</script></body></html>
